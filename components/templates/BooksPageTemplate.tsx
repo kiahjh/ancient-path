@@ -60,9 +60,9 @@ const BooksPageTemplate: React.FC<{ language: Language }> = ({ language }) => {
                 book={portugueseAuthoredBooks[id]}
                 language={language}
                 textLanguage="pt-BR"
-                coverAltPrefix={c.myBooks.coverAltPrefix}
-                downloadDescription={c.myBooks.downloadDescription}
-                printedButtonText={c.myBooks.printedButtonText}
+                coverAltPrefix="Capa de"
+                downloadDescription="Baixe um arquivo EPUB ou PDF, ou entre em contato comigo para solicitar um livro impresso."
+                printedButtonText="Livro impresso"
               />
             ))}
           </div>
@@ -285,6 +285,7 @@ const AuthoredBookCard: React.FC<AuthoredBookCardProps> = ({
 }) => (
   <article
     id={anchorId}
+    lang={textLanguage}
     className="scroll-mt-6 rounded-3xl bg-white p-6 xs:p-8 sm:p-10 lg:p-12"
   >
     <div className="flex flex-col xl:flex-row">
@@ -295,7 +296,6 @@ const AuthoredBookCard: React.FC<AuthoredBookCardProps> = ({
       />
       <div className="min-w-0">
         <h3
-          lang={textLanguage}
           className="text-2xl font-semibold text-slate-900 xs:text-3xl"
         >
           {book.title}
