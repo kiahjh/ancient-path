@@ -112,7 +112,7 @@ export const portugueseAuthoredBooks = {
     blurb: `O evangelho não consiste em palavras. Pode ser descrito e anunciado com palavras, mas a substância do evangelho é o poder de Jesus Cristo, um poder que crucifica a carne com suas paixões e desejos, circuncida o coração, purifica a consciência e transforma a alma em templo de Deus. No entanto, as primeiras manifestações desse poder geralmente são sentidas em convicções silenciosas, pequenas repreensões e chamados interiores que facilmente ignoramos ou a que resistimos. O poder do Evangelho convida quem busca com sinceridade a reconhecer, receber e obedecer a essas primeiras e menores manifestações da vinda interior de Cristo. Pois é somente quando Sua luz é amada e seguida que o evangelho se torna, em verdadeira experiência, “o poder de Deus para a salvação”.`,
     pdfHref: `/books/power-of-the-gospel/o-poder-do-evangelho.pdf`,
     epubHref: `/books/power-of-the-gospel/o-poder-do-evangelho.epub`,
-    printedHref: `/contacto`,
+    printedHref: `https://www.amazon.com/dp/B0HPMKMY8X`,
   },
   "living-under-grace": {
     title: `Viver debaixo da Graça`,
@@ -120,7 +120,7 @@ export const portugueseAuthoredBooks = {
     blurb: `Quando as circunstâncias se tornam dolorosas, quando o pecado arruína vidas ou quando o mundo não oferece remédio para a enfermidade, a confusão, a tristeza ou o medo, muitos descem por algum tempo e põem um pé no rio da graça de Deus. Mas, assim que recuperam um pouco de força ou encontram algum plano exterior que os distraia da aflição interior, voltam a subir acima do lugar onde a graça é experimentada. Falam da graça, cantam sobre a graça e dão testemunho de ter sentido o poder de Deus no dia da provação. Contudo, embora muitos louvem o Deus que os encontrou naquele lugar baixo, poucos permanecem ali com Ele. Paulo, porém, vivia debaixo da graça. Dizia: “Pela graça de Deus sou o que sou”, e se recusava a ser mais. Porque estava disposto a não ser nada, a graça pôde ser tudo. Porque permaneceu embaixo, a graça sempre esteve acima. A graça triunfou em Paulo, e triunfará em todos os que permanecerem sob o seu poder.`,
     pdfHref: `/books/living-under-grace/viver-debaixo-da-graca.pdf`,
     epubHref: `/books/living-under-grace/viver-debaixo-da-graca.epub`,
-    printedHref: `/contacto`,
+    printedHref: `https://www.amazon.com/dp/B0HV38CTLH`,
   },
 } satisfies Record<AuthoredBookId, Omit<AuthoredBookTranslation, "audio">>;
 

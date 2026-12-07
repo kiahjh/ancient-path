@@ -61,7 +61,7 @@ const BooksPageTemplate: React.FC<{ language: Language }> = ({ language }) => {
                 language={language}
                 textLanguage="pt-BR"
                 coverAltPrefix="Capa de"
-                downloadDescription="Baixe um arquivo EPUB ou PDF, ou entre em contato comigo para solicitar um livro impresso."
+                downloadDescription="Baixe um arquivo EPUB ou PDF, ou compre o livro impresso na Amazon."
                 printedButtonText="Livro impresso"
               />
             ))}
