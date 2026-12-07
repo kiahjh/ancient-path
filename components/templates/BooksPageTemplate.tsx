@@ -14,6 +14,7 @@ import AudiobookActions from "../AudiobookActions";
 import {
   authoredBooks,
   booksPageAuthoredBookOrder,
+  portugueseAuthoredBooks,
   type AuthoredBookId,
   type AuthoredBookTranslation,
 } from "@/lib/authored-books";
@@ -45,6 +46,28 @@ const BooksPageTemplate: React.FC<{ language: Language }> = ({ language }) => {
           />
         ))}
       </div>
+      {language === "es" && (
+        <section className="mt-12" aria-labelledby="portuguese-books">
+          <h2 id="portuguese-books" className="text-3xl font-bold md:text-4xl">
+            Ediciones en portugués
+          </h2>
+          <div className="-mx-6 mt-8 flex flex-col gap-6 xs:-mx-8 sm:mx-0">
+            {booksPageAuthoredBookOrder.map((id) => (
+              <AuthoredBookCard
+                key={id}
+                id={id}
+                anchorId={`${id}-pt`}
+                book={portugueseAuthoredBooks[id]}
+                language={language}
+                textLanguage="pt-BR"
+                coverAltPrefix="Capa de"
+                downloadDescription="Baixe um arquivo EPUB ou PDF, ou compre o livro impresso na Amazon."
+                printedButtonText="Livro impresso"
+              />
+            ))}
+          </div>
+        </section>
+      )}
       <section className="mt-12">
         <h2 className="text-3xl font-bold md:text-4xl">
           {c.recommendedReading.title}
@@ -242,7 +265,9 @@ export default BooksPageTemplate;
 interface AuthoredBookCardProps {
   id: AuthoredBookId;
   book: AuthoredBookTranslation;
+  anchorId?: string;
   language: Language;
+  textLanguage?: "pt-BR";
   coverAltPrefix: string;
   downloadDescription: string;
   printedButtonText: string;
@@ -251,13 +276,16 @@ interface AuthoredBookCardProps {
 const AuthoredBookCard: React.FC<AuthoredBookCardProps> = ({
   id,
   book,
+  anchorId = id,
   language,
+  textLanguage,
   coverAltPrefix,
   downloadDescription,
   printedButtonText,
 }) => (
   <article
-    id={id}
+    id={anchorId}
+    lang={textLanguage}
     className="scroll-mt-6 rounded-3xl bg-white p-6 xs:p-8 sm:p-10 lg:p-12"
   >
     <div className="flex flex-col xl:flex-row">
@@ -267,10 +295,15 @@ const AuthoredBookCard: React.FC<AuthoredBookCardProps> = ({
         className="mb-8 h-52 w-auto max-w-full self-center drop-shadow-xl xs:h-60 xl:mb-0 xl:mr-12 xl:h-72 xl:self-start"
       />
       <div className="min-w-0">
-        <h3 className="text-2xl font-semibold text-slate-900 xs:text-3xl">
+        <h3
+          className="text-2xl font-semibold text-slate-900 xs:text-3xl"
+        >
           {book.title}
         </h3>
-        <p className="mt-4 leading-relaxed text-sky-900/90 xs:text-lg">
+        <p
+          lang={textLanguage}
+          className="mt-4 leading-relaxed text-sky-900/90 xs:text-lg"
+        >
           {book.blurb}
         </p>
         <p className="mt-6 text-sky-900/90 xs:text-lg">{downloadDescription}</p>
